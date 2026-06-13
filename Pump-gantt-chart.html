@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Workflow & Timeline: Empowering Loidahar</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1600px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #2c3e50;
+  }
+  
+  h1 { color: #2c3e50; font-size: 24px; font-weight: 700; }
+  .subtitle { color: #7f8c8d; font-size: 13px; margin-top: 5px; }
+  
+  .badges { display: flex; gap: 10px; }
+  .badge { padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 600; color: white; }
+  .badge-ewb { background: #27ae60; }
+  .badge-rmit { background: #e74c3c; }
+  
+  .legend {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+  
+  .gantt-wrapper {
+    position: relative;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: white;
+  }
+  
+  .gantt-grid {
+    display: grid;
+    grid-template-columns: 220px repeat(15, 1fr);
+    gap: 4px;
+    padding: 12px;
+  }
+  
+  .header-cell {
+    background: #34495e;
+    color: white;
+    padding: 10px 2px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.4;
+  }
+  
+  .task-name {
+    background: #f8f9fa;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    color: #2c3e50;
+    border: 1px solid #ecf0f1;
+  }
+  
+  .timeline-cell {
+    background: #fafafa;
+    border-radius: 4px;
+    position: relative;
+    min-height: 60px;
+  }
+  
+  .bar {
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    padding: 0 8px;
+    text-align: center;
+    line-height: 1.3;
+    z-index: 2;
+    position: relative;
+    transition: transform 0.2s;
+    height: 45px;
+    margin: 2px 0;
+  }
+  .bar:hover { transform: scale(1.02); box-shadow: 0 4px 8px rgba(0,0,0,0.25); z-index: 10; }
+  
+  .phase1 { background: #3498db; }
+  .phase2 { background: #2ecc71; }
+  .phase3 { background: #f39c12; }
+  .phase4 { background: #9b59b6; }
+  .phase5 { background: #1abc9c; }
+  .expo { background: #e67e22; }
+  .submit { background: #e74c3c; }
+  .pivot { background: #e74c3c; border: 2px dashed #c0392b; }
+  
+  /* Tooltip Styling */
+  .tooltip {
+    display: none;
+    position: absolute;
+    background: #2c3e50;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    width: 280px;
+    z-index: 100;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: left;
+    line-height: 1.5;
+    pointer-events: none;
+    border: 1px solid #34495e;
+  }
+  
+  .bar:hover .tooltip { display: block; }
+  
+  .tooltip strong { 
+    color: #f1c40f;
+    display: block; 
+    margin-bottom: 8px; 
+    font-size: 14px; 
+    font-weight: 700;
+  }
+  
+  .dependency-svg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1;
+  }
+  
+  footer {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 11px;
+    border-left: 4px solid #34495e;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Project Workflow & Timeline: Empowering Loidahar</h1>
+      <div class="subtitle">Hybrid Electro-Mechanical Foot-Powered Irrigation Pump | Group 10 | RMIT EWB Project</div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-ewb">EWB Australia</span>
+      <span class="badge badge-rmit">RMIT</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#3498db"></div>Phase 1: Planning</div>
+    <div class="legend-item"><div class="legend-color" style="background:#2ecc71"></div>Phase 2: Design & Procure</div>
+    <div class="legend-item"><div class="legend-color" style="background:#f39c12"></div>Phase 3: Assembly</div>
+    <div class="legend-item"><div class="legend-color" style="background:#9b59b6"></div>Phase 4: Testing & V&V</div>
+    <div class="legend-item"><div class="legend-color" style="background:#1abc9c"></div>Phase 5: Reporting</div>
+    <div class="legend-item"><div class="legend-color" style="background:#e67e22"></div>Expo Day (10 Jun)</div>
+    <div class="legend-item"><div class="legend-color" style="background:#e74c3c"></div>Final Submission (14 Jun)</div>
+  </div>
+
+  <div class="gantt-wrapper" id="ganttWrapper">
+    <div class="gantt-grid" id="ganttGrid">
+      <!-- Header Row -->
+      <div class="header-cell" style="grid-column:1; background:#2c3e50;">Task Name / Phase</div>
+      <div class="header-cell">Week 1<br>(2 - 6 Mar)</div>
+      <div class="header-cell">Week 2<br>(9 - 13 Mar)</div>
+      <div class="header-cell">Week 3<br>(16 - 20 Mar)</div>
+      <div class="header-cell">Week 4<br>(23 - 27 Mar)</div>
+      <div class="header-cell">Week 5<br>(30 Mar - 3 Apr)</div>
+      <div class="header-cell">Week 6<br>(6 - 10 Apr)</div>
+      <div class="header-cell">Week 7<br>(13 - 17 Apr)</div>
+      <div class="header-cell">Week 8<br>(20 - 24 Apr)</div>
+      <div class="header-cell">Week 9<br>(27 Apr - 1 May)</div>
+      <div class="header-cell">Week 10<br>(4 - 8 May)</div>
+      <div class="header-cell">Week 11<br>(11 - 15 May)</div>
+      <div class="header-cell">Week 12<br>(18 - 22 May)</div>
+      <div class="header-cell">Week 13<br>(25 - 29 May)</div>
+      <div class="header-cell">Week 14<br>(1 - 7 Jun)</div>
+      <div class="header-cell">Week 15<br>(8 - 14 Jun)</div>
+
+      <!-- Phase 1 -->
+      <div class="task-name" style="grid-row:2;">1.0 Initiation & Planning</div>
+      <div class="bar phase1" id="bar1" style="grid-column: 2; grid-row: 2;">Kickoff & Roles
+        <div class="tooltip"><strong>Kickoff & Roles</strong>Establishing the Waterfall methodology, defining team roles (Farres: CAD, James: Ops, Amir: QA, Arif: Comms), and setting up the Trello/Jira tracking board.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 3; grid-row: 2;"></div>
+      <div class="bar phase1" id="bar2" style="grid-column: 4; grid-row: 2;">Sponsor Feedback
+        <div class="tooltip"><strong>Sponsor Feedback</strong>Integrating critical constraints from EWB sponsors Tom Nguyen & Chantey Heng: No PVC in Loidahar, 10m max suction pipe, and 4-5 households per tank.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 5; grid-row: 2;"></div>
+      <div class="bar phase1" id="bar3" style="grid-column: 6; grid-row: 2;">UN-DI-DO-V&V
+        <div class="tooltip"><strong>UN-DI-DO-V&V Framework</strong>Mapping all 7 User Needs (UN1.1-UN7.1) to specific Design Inputs, Outputs, and Verification/Validation protocols to ensure full traceability.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 7; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 8; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 9; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 10; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 11; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 12; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 13; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 14; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 15; grid-row: 2;"></div>
+      <div class="timeline-cell" style="grid-column: 16; grid-row: 2;"></div>
+
+      <!-- Phase 2 -->
+      <div class="task-name" style="grid-row:3;">2.0 Design & Procurement</div>
+      <div class="timeline-cell" style="grid-column: 2; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 3; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 4; grid-row: 3;"></div>
+      <div class="bar phase2" id="bar4" style="grid-column: 5; grid-row: 3;">CAD Design
+        <div class="tooltip"><strong>CAD Design</strong>Developing detailed SolidWorks assemblies for the 50mm 6-blade impeller and hybrid piezoelectric system, including H7/g6 bearing tolerances.</div>
+      </div>
+      <div class="bar phase2" id="bar5" style="grid-column: 6; grid-row: 3;">Material Plan
+        <div class="tooltip"><strong>Material Translation Plan</strong>Documenting the hybrid material strategy: PVC for Melbourne hydraulic validation, transitioning to locally sourced bamboo and scrap metal for Loidahar.</div>
+      </div>
+      <div class="bar pivot" id="barPivot" style="grid-column: 7; grid-row: 3;">Design Pivot
+        <div class="tooltip"><strong>Design Pivot: Mech → Hybrid</strong>Critical shift from a fully mechanical linkage to a hybrid piezoelectric system to eliminate friction losses and validate hydraulic geometry without operator fatigue.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 8; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 9; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 10; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 11; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 12; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 13; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 14; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 15; grid-row: 3;"></div>
+      <div class="timeline-cell" style="grid-column: 16; grid-row: 3;"></div>
+
+      <!-- Phase 3 -->
+      <div class="task-name" style="grid-row:4;">3.0 Prototype Assembly</div>
+      <div class="timeline-cell" style="grid-column: 2; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 3; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 4; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 5; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 6; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 7; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 8; grid-row: 4;"></div>
+      <div class="bar phase3" id="bar6" style="grid-column: 9; grid-row: 4;">Electro-Mech
+        <div class="tooltip"><strong>Electro-Mechanical Assembly</strong>Assembling the 8 piezoelectric plates, full-bridge rectifier, 12V 7Ah battery, and 12V DC motor for the hybrid actuation module.</div>
+      </div>
+      <div class="bar phase3" id="bar7" style="grid-column: 10; grid-row: 4;">Bamboo Fab
+        <div class="tooltip"><strong>Bamboo Fabrication</strong>Hand-carving the 50mm ID bamboo housing and 6-blade impeller to validate the material translation plan for local fabricators using hand tools only.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 11; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 12; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 13; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 14; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 15; grid-row: 4;"></div>
+      <div class="timeline-cell" style="grid-column: 16; grid-row: 4;"></div>
+
+      <!-- Phase 4 -->
+      <div class="task-name" style="grid-row:5;">4.0 Testing & V&V</div>
+      <div class="timeline-cell" style="grid-column: 2; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 3; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 4; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 5; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 6; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 7; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 8; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 9; grid-row: 5;"></div>
+      <div class="bar phase4" id="bar8" style="grid-column: 10; grid-row: 5;">Energy Test
+        <div class="tooltip"><strong>Energy Harvest Test</strong>Validating the piezoelectric array output (35-40V DC) and confirming the 42-minute battery charging time at a 4 steps/second cadence.</div>
+      </div>
+      <div class="bar phase4" id="bar9" style="grid-column: 11; grid-row: 5;">Hydraulic Test
+        <div class="tooltip"><strong>Hydraulic Performance Test</strong>Measuring the achieved flow rate of 12.8 L/min at 7.3m TDH, confirming the 45-second manual priming requirement for NPSH.</div>
+      </div>
+      <div class="bar phase4" id="bar10" style="grid-column: 12; grid-row: 5;">Stability Test
+        <div class="tooltip"><strong>Stability & Incline Test</strong>Conducting tilt-table testing at a 15° incline to ensure the base footprint (≥40cm) prevents tip-over for elderly users (UN2.1).</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 13; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 14; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 15; grid-row: 5;"></div>
+      <div class="timeline-cell" style="grid-column: 16; grid-row: 5;"></div>
+
+      <!-- Phase 5 -->
+      <div class="task-name" style="grid-row:6;">5.0 Reporting & Expo</div>
+      <div class="timeline-cell" style="grid-column: 2; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 3; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 4; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 5; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 6; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 7; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 8; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 9; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 10; grid-row: 6;"></div>
+      <div class="bar phase5" id="bar11" style="grid-column: 11; grid-row: 6;">Draft Report
+        <div class="tooltip"><strong>Draft Report Writing</strong>Compiling all sections, integrating the V&V matrix, risk registers, and standardized testing data into the 15-20 page final document.</div>
+      </div>
+      <div class="bar phase5" id="bar12" style="grid-column: 12; grid-row: 6;">SBI Review
+        <div class="tooltip"><strong>SBI QA Review</strong>Conducting a comprehensive Quality Assurance review using the Situation-Behavior-Impact model to ensure consistency, grammar, and academic rigor.</div>
+      </div>
+      <div class="bar phase5" id="bar13" style="grid-column: 13; grid-row: 6;">EWB Final
+        <div class="tooltip"><strong>EWB Final Review</strong>Final stakeholder review with EWB Australia to ensure cultural alignment with Tara Bandu principles and community needs before submission.</div>
+      </div>
+      <div class="bar phase5" id="barPrep" style="grid-column: 14 / 16; grid-row: 6;">Expo Prep
+        <div class="tooltip"><strong>Expo Preparation</strong>Finalizing presentation website, preparing the PVC validation prototype for the live demonstration and rehearsing the technical pitch for the RMIT Expo on June 10th.</div>
+      </div>
+      <div class="timeline-cell" style="grid-column: 15; grid-row: 6;"></div>
+      <div class="timeline-cell" style="grid-column: 16; grid-row: 6; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 4px;">
+         <div class="bar expo" id="barExpo" style="position: relative; height: 35px; margin: 0;">Expo Day (10 Jun)
+           <div class="tooltip"><strong>Expo Presentation</strong>Live demonstration of the hybrid electro-mechanical pump prototype to RMIT staff, EWB stakeholders, and industry partners.</div>
+         </div>
+         <div class="bar submit" id="bar14" style="position: relative; height: 35px; margin: 0;">Submit (14 Jun)
+           <div class="tooltip"><strong>Final Submission</strong>Final submission of the Group Report and Individual Reflections via Turnitin by the 23:59 deadline.</div>
+         </div>
+      </div>
+    </div>
+
+    <svg class="dependency-svg" id="depSvg"></svg>
+  </div>
+
+  <footer>
+    <div><strong>Methodology:</strong> Waterfall (Sequential Hardware Development) | <strong>Tracking:</strong> Jira/Trello + Weekly Sprints | <strong>Sponsor Constraints:</strong> No PVC in Loidahar | 10m Max Suction | 4-5 Houses/Tank | Hybrid Piezo Actuation</div>
+    <div><strong>Group 10:</strong> Farres Bin Nizam (S4136518) | Muhammad Arif Isyraq (S4136507) | Amirulnizam Rasip (S4137148) | James Rock (S4091705)</div>
+  </footer>
+</div>
+
+<script>
+function drawDependencies() {
+  const svg = document.getElementById('depSvg');
+  const wrapper = document.getElementById('ganttWrapper');
+  const wrapperRect = wrapper.getBoundingClientRect();
+  
+  svg.setAttribute('width', wrapperRect.width);
+  svg.setAttribute('height', wrapperRect.height);
+  svg.innerHTML = '';
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  defs.innerHTML = `
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#e74c3c"/>
+    </marker>
+  `;
+  svg.appendChild(defs);
+
+  const deps = [
+    ['bar1', 'bar2'],
+    ['bar2', 'bar3'],
+    ['bar3', 'bar4'],
+    ['bar4', 'bar5'],
+    ['bar5', 'barPivot'],
+    ['barPivot', 'bar6'],
+    ['bar6', 'bar7'],
+    ['bar7', 'bar8'],
+    ['bar8', 'bar9'],
+    ['bar9', 'bar10'],
+    ['bar10', 'bar11'],
+    ['bar11', 'bar12'],
+    ['bar12', 'bar13'],
+    ['bar13', 'barPrep'],
+    ['barPrep', 'barExpo'],
+    ['barExpo', 'bar14']
+  ];
+
+  deps.forEach(([fromId, toId]) => {
+    const fromEl = document.getElementById(fromId);
+    const toEl = document.getElementById(toId);
+    if (!fromEl || !toEl) return;
+
+    const fromRect = fromEl.getBoundingClientRect();
+    const toRect = toEl.getBoundingClientRect();
+
+    const x1 = fromRect.right - wrapperRect.left;
+    const y1 = fromRect.top + fromRect.height/2 - wrapperRect.top;
+    const x2 = toRect.left - wrapperRect.left;
+    const y2 = toRect.top + toRect.height/2 - wrapperRect.top;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const midX = (x1 + x2) / 2;
+    const d = `M${x1},${y1} C${midX},${y1} ${midX},${y2} ${x2},${y2}`;
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#e74c3c');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('stroke-dasharray', '5,3');
+    path.setAttribute('marker-end', 'url(#arrow)');
+    svg.appendChild(path);
+  });
+}
+
+window.addEventListener('load', drawDependencies);
+window.addEventListener('resize', drawDependencies);
+</script>
+</body>
+</html>
